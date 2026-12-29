@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Granite &amp; Ice — Curling</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1d2a;color:#eaf6ff;font-family:Georgia,'Times New Roman',serif;display:flex;flex-direction:column;align-items:center;min-height:100vh}
+header{width:1120px;max-width:98vw;display:flex;justify-content:space-between;align-items:baseline;padding:10px 4px 4px}
+h1{margin:0;font-size:30px;letter-spacing:2px}h1 span{color:#ffd34d}
+#hud{font-size:19px;background:#12334a;border:1px solid #2b5a7a;border-radius:10px;padding:6px 14px}
+#hud b.red{color:#ff7a6b}#hud b.yel{color:#ffd34d}
+canvas{background:#dceef7;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.5);max-width:98vw}
+#bar{width:1120px;max-width:98vw;display:flex;gap:14px;align-items:center;padding:8px 4px;font-size:16px}
+#msg{flex:1;font-style:italic}
+#powerWrap{width:300px;height:16px;background:#12334a;border-radius:8px;overflow:hidden;border:1px solid #2b5a7a}
+#power{height:100%;width:0;background:linear-gradient(90deg,#57d977,#ffd34d,#ff5a4d)}
+button{background:#ffd34d;border:0;border-radius:8px;padding:7px 16px;font:inherit;font-weight:bold;cursor:pointer}
+small{opacity:.75;padding-bottom:10px}
+</style></head><body>
+<header><h1>GRANITE <span>&amp;</span> ICE</h1><div id="hud"></div></header>
+<canvas id="cv" width="1120" height="600"></canvas>
+<div id="bar"><div id="msg"></div><div>Weight</div><div id="powerWrap"><div id="power"></div></div><button id="newBtn">New match</button></div>
+<small>Mouse aims · hold &amp; release Space (or mouse) to throw · ←/→ choose curl · hold S or mouse while sliding to sweep · M sound</small>
+<script type="module" src="src/game.js"></script>
+</body></html>
