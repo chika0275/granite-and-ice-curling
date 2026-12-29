@@ -116,7 +116,7 @@ function settle() {
   turn = thrown[0] <= thrown[1] ? (hammer === 0 ? 1 : 0) : hammer;
   // alternate strictly: whoever has thrown fewer goes next (hammer last)
   turn = thrown[1 - hammer] <= thrown[hammer] ? 1 - hammer : hammer;
-  if (turn === 0) { phase = 'aim'; say('Your stone — aim with the mouse, hold to set the weight.'); }
+  if (turn === 0) { phase = 'aim'; say('Your stone — aim with the mouse (↑/↓ to fine-tune), hold Space or mouse to set the weight.'); }
   else { phase = 'aiWait'; aiTimer = 0.9; }
 }
 function scoreEnd() {
@@ -246,6 +246,12 @@ window.addEventListener('keydown', e => {
   if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) press(); }
   if (e.key === 'ArrowLeft') curl = -1;
   if (e.key === 'ArrowRight') curl = 1;
+  // Fine aim without the mouse: ↑/↓ nudge the delivery line (Shift for a bigger step).
+  if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && (phase === 'aim' || phase === 'charge')) {
+    e.preventDefault();
+    const step = (e.shiftKey ? 0.012 : 0.004) * (e.key === 'ArrowUp' ? -1 : 1);
+    aim = clamp(aim + step, -0.32, 0.32);
+  }
   if (e.key === 's' || e.key === 'S') sweeping = true;
   if (e.key === 'm' || e.key === 'M') { sound = !sound; say(sound ? 'Sound on' : 'Sound off'); }
 });
